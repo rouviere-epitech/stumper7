@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2026
-** my.h
+** Stumper 7
 ** File description:
 ** Include files for all the functions used
 */

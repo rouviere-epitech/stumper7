@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2026
-** Stumper 6
+** Stumper 7
 ** File description:
 ** Prints a character to stdout.
 */
