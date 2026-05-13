@@ -22,11 +22,10 @@ int display_player_get(int player, char **grid, int grid_size)
     return SUCCESS;
 }
 
-int loop_entry(char **grid, global_t *params)
+int loop_entry(char **grid, global_t *params, char *entry)
 {
     int x = 0;
     int y = 0;
-    char *entry = NULL;
     size_t entry_nb = 0;
 
     for (int player = 1; params->game_state == true; ++player) {
@@ -49,10 +48,11 @@ int loop_entry(char **grid, global_t *params)
 int check_data(global_t *params)
 {
     char **grid = grid_init(params->grid_size);
+    char *entry = NULL;
 
     if (!grid || !params || params->grid_size < 1)
         return ERROR;
-    if (loop_entry(grid, params) != SUCCESS) {
+    if (loop_entry(grid, params, entry) != SUCCESS) {
         grid_destroy(grid);
         return ERROR;
     }
