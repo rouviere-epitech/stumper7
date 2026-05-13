@@ -26,7 +26,7 @@ int parse_data(char *argv[], global_t *params)
             continue;
         }
         if (strcmp(argv[i], GRID_SIZE_FLAG) == SUCCESS && argv[i + 1]) {
-            params->grid_size = atoi(argv[i + 1]);
+            params->gs = atoi(argv[i + 1]);
             i++;
             continue;
         }
