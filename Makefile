@@ -2,15 +2,25 @@
 ## EPITECH PROJECT, 2026
 ## Makefile
 ## File description:
-## Configuration file to automate program compilation.
+## Create a makefile
 ##
 
-NAME = 
+NAME = tictactoe
 
 CC	=	epiclang
 CFLAGS = -W -Wall -Wextra -Iinclude -Werror
 
-SRC 	= 	src/main.c
+SRC 	= 	src/main.c \
+		src/parse_data.c \
+		lib/my_putchar.c \
+		lib/my_strlen.c \
+		lib/my_putstr.c \
+		src/check_data.c \
+		src/display_grid.c \
+		src/init_global.c \
+		src/grid_init.c \
+		src/grid_destroy.c \
+		src/check_win.c
 
 OBJ = 	$(SRC:.c=.o)
 
