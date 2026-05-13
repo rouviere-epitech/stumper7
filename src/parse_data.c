@@ -1,8 +1,8 @@
 /*
 ** EPITECH PROJECT, 2026
-** parse_data
+** Stumper 7
 ** File description:
-** parse all the data
+** Parse all the data
 */
 
 #include "my.h"

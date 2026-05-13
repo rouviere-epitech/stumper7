@@ -2,8 +2,9 @@
 ** EPITECH PROJECT, 2026
 ** main
 ** File description:
-** just a main to test
+** Main of tictactoe
 */
+
 #include "my.h"
 
 int main(int argc, char *argv[])

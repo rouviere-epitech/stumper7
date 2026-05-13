@@ -1,9 +1,10 @@
 /*
 ** EPITECH PROJECT, 2026
-** main
+** Stumper 7
 ** File description:
-** just a main to test
+** Function for check data
 */
+
 #include "my.h"
 #include <stdlib.h>
 #include <stdio.h>

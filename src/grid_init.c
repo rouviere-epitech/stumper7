@@ -1,9 +1,10 @@
 /*
 ** EPITECH PROJECT, 2026
-** main
+** Stumper 7
 ** File description:
-** just a main to test
+** Function for init grid
 */
+
 #include "my.h"
 #include <stdlib.h>
 

@@ -1,9 +1,10 @@
 /*
 ** EPITECH PROJECT, 2026
-** main
+** Stumper 7
 ** File description:
-** just a main to test
+** Function for destroy the grid
 */
+
 #include "my.h"
 
 void grid_destroy(char **grid)
