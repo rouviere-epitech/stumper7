@@ -39,7 +39,7 @@ int loop_entry(char **grid, global_t *params, char *entry)
             grid[y][x] = params->p1;
         if (player % 2 == 0 && x < params->grid_size && y < params->grid_size)
             grid[y][x] = params->p2;
-        if (check_win(grid, player) == true)
+        if (check_win(grid, player, params) == true)
             params->game_state = false;
     }
     return SUCCESS;
