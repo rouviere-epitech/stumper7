@@ -25,7 +25,7 @@
     #define P2_DEFAULT 'O'
     #define MAX_ARGS 7
     #define GRID_SIZE_DEFAULT 3
-    #define ASCI 48
+    #define ASCII 48
 
 typedef struct global_s {
     char p1;
@@ -46,4 +46,5 @@ char **grid_init(int grid_size);
 void grid_destroy(char **grid);
 int my_put_nbr(int nb);
 bool check_win(char **grid, int player, global_t *params);
+bool check_draw(char **grid, global_t *params);
 #endif /* MY */

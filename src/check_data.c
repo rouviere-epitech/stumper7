@@ -23,6 +23,14 @@ int display_player_get(int player, char **grid, int grid_size)
     return SUCCESS;
 }
 
+static void check_game_state(char **grid, int player, global_t *params)
+{
+    if (check_win(grid, player, params) == true)
+        params->game_state = false;
+    if (check_draw(grid, params) == true)
+        params->game_state = false;
+}
+
 int loop_entry(char **grid, global_t *params, char *entry)
 {
     int x = 0;
@@ -35,14 +43,13 @@ int loop_entry(char **grid, global_t *params, char *entry)
         fflush(stdout);
         if (!entry && strlen(entry) != 4)
             return ERROR;
-        x = entry[0] - ASCI;
-        y = entry[2] - ASCI;
+        x = entry[0] - ASCII;
+        y = entry[2] - ASCII;
         if (player % 2 == 1 && x < params->grid_size && y < params->grid_size)
             grid[y][x] = params->p1;
         if (player % 2 == 0 && x < params->grid_size && y < params->grid_size)
             grid[y][x] = params->p2;
-        if (check_win(grid, player, params) == true)
-            params->game_state = false;
+        check_game_state(grid, player, params);
     }
     return SUCCESS;
 }
