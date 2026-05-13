@@ -1,20 +1,24 @@
 /*
 ** EPITECH PROJECT, 2025
-** my_put_nbr
+** Stumper 7
 ** File description:
-** task07
+** Print a number.
 */
 
 #include "my.h"
+
 int my_put_nbr(int nb)
 {
     if (nb < 0) {
-        my_putchar('-');
+        if (my_putchar('-') == WRITE_ERROR)
+            return ERROR;
         nb = -nb;
     }
     if (nb >= 10) {
-        my_put_nbr(nb / 10);
+        if (my_put_nbr(nb / 10) == WRITE_ERROR)
+            return ERROR;
     }
-    my_putchar((nb % 10) + '0');
-    return 0;
+    if (my_putchar((nb % 10) + '0') == WRITE_ERROR)
+        return ERROR;
+    return SUCCESS;
 }
