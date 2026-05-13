@@ -6,7 +6,7 @@
 */
 #include "my.h"
 
-bool check_win(char **grid)
+bool check_win(char **grid, int player)
 {
     bool win = false;
 
@@ -20,5 +20,9 @@ bool check_win(char **grid)
             grid[y][2] != ' ')
             win = true;
     }
+    if (win == true)
+        if (my_putstr("Player ") == WRITE_ERROR || my_put_nbr(player)
+            == WRITE_ERROR || my_putstr("won!\n") == WRITE_ERROR)
+            return true;
     return win;
 }

@@ -43,5 +43,5 @@ int check_data(global_t *params);
 int display_grid(char **grid, size_t nb_size);
 char **grid_init(int grid_size);
 void grid_destroy(char **grid);
-bool check_win(char **grid);
+bool check_win(char **grid, int player);
 #endif /* MY */
