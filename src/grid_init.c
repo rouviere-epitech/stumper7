@@ -8,7 +8,7 @@
 
 char **grid_init(int grid_size)
 {
-    char **grid = malloc(sizeof(grid_size) * sizeof(grid_size));
+    char **grid = malloc(sizeof(grid_size) * sizeof(char *));
 
     if (!grid)
         return NULL;
