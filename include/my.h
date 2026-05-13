@@ -30,7 +30,7 @@
 typedef struct global_s {
     char p1;
     char p2;
-    int grid_size;
+    int gs;
     bool game_state;
 } global_t;
 

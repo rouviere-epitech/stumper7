@@ -17,7 +17,7 @@ global_t *init_global(void)
         return NULL;
     params->p1 = P1_DEFAULT;
     params->p2 = P2_DEFAULT;
-    params->grid_size = GRID_SIZE_DEFAULT;
+    params->gs = GRID_SIZE_DEFAULT;
     params->game_state = true;
     return params;
 }

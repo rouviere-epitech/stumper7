@@ -17,11 +17,11 @@ bool check_draw(char **grid, global_t *params)
 {
     bool draw = true;
 
-    for (size_t x = 0; x < (size_t)params->grid_size; ++x)
-        for (size_t y = 0; y < (size_t)params->grid_size; ++y)
+    for (size_t x = 0; x < (size_t)params->gs; ++x)
+        for (size_t y = 0; y < (size_t)params->gs; ++y)
             draw = check_char(grid[x][y], draw);
     if (draw == true) {
-        display_grid(grid, params->grid_size);
+        display_grid(grid, params->gs);
         my_putstr("Draw!\n");
     }
     return draw;

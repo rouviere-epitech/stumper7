@@ -38,7 +38,7 @@ int loop_entry(char **grid, global_t *pr, char *entry)
     size_t entry_nb = 0;
 
     for (int pl = 1; pr->game_state == true; ++pl) {
-        display_player_get(pl, grid, pr->grid_size);
+        display_player_get(pl, grid, pr->gs);
         getline(&entry, &entry_nb, stdin);
         fflush(stdout);
         if (!entry && strlen(entry) != 4)
