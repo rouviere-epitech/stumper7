@@ -20,23 +20,15 @@ static int display_body(char **grid, size_t nb_size)
     return SUCCESS;
 }
 
-static int display_plus_and_minus(size_t nb_size, size_t i)
-{
-    if (i == 0 || i == nb_size + 1) {
-        if (my_putchar('+') == WRITE_ERROR)
-            return ERROR;
-    } else {
-        if (my_putchar('-') == WRITE_ERROR)
-            return ERROR;
-    }
-    return SUCCESS;
-}
-
 static int display_head_and_tail(size_t nb_size)
 {
-    for (size_t i = 0; i != nb_size * 2 - 1; ++i)
-        if (display_plus_and_minus(nb_size, i) == ERROR)
+    if (my_putchar('+') == WRITE_ERROR)
+        return ERROR;
+    for (size_t i = 0; i != nb_size; ++i)
+        if (my_putchar('-') == WRITE_ERROR)
             return ERROR;
+    if (my_putchar('+') == WRITE_ERROR)
+        return ERROR;
     return SUCCESS;
 }
 
