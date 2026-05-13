@@ -20,7 +20,8 @@ SRC 	= 	src/main.c \
 		src/init_global.c \
 		src/grid_init.c \
 		src/grid_destroy.c \
-		src/check_win.c
+		src/check_win.c \
+		lib/my_put_nbr.c
 
 OBJ = 	$(SRC:.c=.o)
 
