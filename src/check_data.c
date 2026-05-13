@@ -67,6 +67,5 @@ int check_data(global_t *params)
         grid_destroy(grid);
         return ERROR;
     }
-    grid_destroy(grid);
     return SUCCESS;
 }
