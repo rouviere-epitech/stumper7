@@ -35,9 +35,9 @@ int loop_entry(char **grid, global_t *params, char *entry)
             return ERROR;
         x = entry[0] - 48;
         y = entry[2] - 48;
-        if (player % 2 == 1)
+        if (player % 2 == 1 && x < params->grid_size && y < params->grid_size)
             grid[y][x] = params->p1;
-        else
+        if (player % 2 == 0 && x < params->grid_size && y < params->grid_size)
             grid[y][x] = params->p2;
         if (check_win(grid) == true)
             params->game_state = false;
