@@ -2,7 +2,7 @@
 ## EPITECH PROJECT, 2026
 ## Makefile
 ## File description:
-## Create a makefile
+## Configuration file to automate program compilation.
 ##
 
 NAME = 
