@@ -25,6 +25,7 @@
     #define P2_DEFAULT 'O'
     #define MAX_ARGS 7
     #define GRID_SIZE_DEFAULT 3
+    #define ASCI 48
 
 typedef struct global_s {
     char p1;

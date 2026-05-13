@@ -35,8 +35,8 @@ int loop_entry(char **grid, global_t *params, char *entry)
         fflush(stdout);
         if (!entry && strlen(entry) != 4)
             return ERROR;
-        x = entry[0] - 48;
-        y = entry[2] - 48;
+        x = entry[0] - ASCI;
+        y = entry[2] - ASCI;
         if (player % 2 == 1 && x < params->grid_size && y < params->grid_size)
             grid[y][x] = params->p1;
         if (player % 2 == 0 && x < params->grid_size && y < params->grid_size)
