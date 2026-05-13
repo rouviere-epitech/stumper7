@@ -1,10 +1,20 @@
 /*
 ** EPITECH PROJECT, 2026
-** main
+** check_win
 ** File description:
-** just a main to test
+** check and display win
 */
 #include "my.h"
+
+static void display_win(int player, char **grid, global_t *params, bool win)
+{
+    if (win == true) {
+        display_grid(grid, params->grid_size);
+        my_putstr("Player ");
+        my_put_nbr(player);
+        my_putstr(" won!\n");
+    }
+}
 
 bool check_win(char **grid, int player, global_t *params)
 {
@@ -20,11 +30,10 @@ bool check_win(char **grid, int player, global_t *params)
             grid[y][2] != ' ')
             win = true;
     }
-    if (win == true) {
-        if (display_grid(grid, params->grid_size) == WRITE_ERROR ||
-            my_putstr("Player ") == WRITE_ERROR || my_put_nbr(player % 2 + 1)
-            == WRITE_ERROR || my_putstr(" won!\n") == WRITE_ERROR)
-            return true;
-    }
+    if (player % 2 == 1)
+        player = 1;
+    else
+        player = 2;
+    display_win(player, grid, params, win);
     return win;
 }
