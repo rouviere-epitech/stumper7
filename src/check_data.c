@@ -31,11 +31,10 @@ static void check_game_state(char **grid, int player, global_t *params)
         params->game_state = false;
 }
 
-int loop_entry(char **grid, global_t *pr, char *entry)
+int loop_entry(char **grid, global_t *pr, char *entry, size_t entry_nb)
 {
     int x = 0;
     int y = 0;
-    size_t entry_nb = 0;
 
     for (int pl = 1; pr->game_state == true; ++pl) {
         display_player_get(pl, grid, pr->gs);
@@ -45,9 +44,11 @@ int loop_entry(char **grid, global_t *pr, char *entry)
             return ERROR;
         x = entry[0] - ASCII;
         y = entry[2] - ASCII;
-        if (pl % 2 == 1 && x < pr->gs && y < pr->gs && grid[x][y] != ' ')
+        if (x < pr->gs && y < pr->gs && grid[y][x] != ' ')
+            --pl;
+        if (pl % 2 == 1 && x < pr->gs && y < pr->gs && grid[y][x] == ' ')
             grid[y][x] = pr->p1;
-        if (pl % 2 == 0 && x < pr->gs && y < pr->gs && grid[x][y] != ' ')
+        if (pl % 2 == 0 && x < pr->gs && y < pr->gs && grid[y][x] == ' ')
             grid[y][x] = pr->p2;
         check_game_state(grid, pl, pr);
     }
@@ -58,10 +59,11 @@ int check_data(global_t *params)
 {
     char **grid = grid_init(params->gs);
     char *entry = NULL;
+    size_t entry_nb = 0;
 
     if (!grid || !params || params->gs < 1)
         return ERROR;
-    if (loop_entry(grid, params, entry) != SUCCESS) {
+    if (loop_entry(grid, params, entry, entry_nb) != SUCCESS) {
         grid_destroy(grid);
         return ERROR;
     }
