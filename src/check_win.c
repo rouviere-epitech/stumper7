@@ -1,8 +1,8 @@
 /*
 ** EPITECH PROJECT, 2026
-** check_win
+** Stumper 7
 ** File description:
-** check and display win
+** Check and display win
 */
 #include "my.h"
 
